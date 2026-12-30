@@ -10,6 +10,9 @@
   pause, after two connections to that peer raced to be added; `PeerSet.Remove` now removes only
   the peer it is given
   ([\#6101](https://github.com/cometbft/cometbft/issues/6101))
+- `[p2p]` fix a persistent peer never being dialed again when it failed while the routine that
+  reconnected to it was still adding it, or during its first dial
+  ([\#6257](https://github.com/cometbft/cometbft/issues/6257))
 - `[state]` `LoadValidators` now rebuilds validator sets that are not stored by
   replaying one proposer-priority increment per height, as consensus does,
   instead of a single bulk increment that rescaled priorities only once. This
