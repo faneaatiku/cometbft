@@ -4,6 +4,10 @@
 
 ### BUG FIXES
 
+- `[p2p]` fix a node evicting a connected peer from its peer set, and then redialing it without
+  pause, after two connections to that peer raced to be added; `PeerSet.Remove` now removes only
+  the peer it is given
+  ([\#6101](https://github.com/cometbft/cometbft/issues/6101))
 - `[state]` `LoadValidators` now rebuilds validator sets that are not stored by
   replaying one proposer-priority increment per height, as consensus does,
   instead of a single bulk increment that rescaled priorities only once. This
